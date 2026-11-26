@@ -509,18 +509,22 @@ function renderClosed(s, t, set) {
 
   var h = top(s, t, sub, head), out = h.svg, y = h.y + 60;
   var rows = [
-    { name: 'Shares', detail: price(se) + ' to ' + price(sx), v: rs, c: t.shares },
-    { name: 'Calls', detail: price(oe, true) + ' to ' + price(ox, true) + ' premium', v: ro, c: t.calls }
+    { name: 'Shares', detail: [ price(se) + ' to ' + price(sx) + ' per share' ], v: rs, c: t.shares },
+    /* Option prices are quoted per share; one contract covers 100 shares. */
+    { name: 'Calls', detail: [ money(cost) + ' to ' + money(ox * 100 * n) + ' for ' + plural(n, 'contract'),
+      price(oe, true) + ' to ' + price(ox, true) + ' per share' ], v: ro, c: t.calls }
   ];
+  var detailW = 0;
+  rows.forEach(function (r) { r.detail.forEach(function (d) { detailW = Math.max(detailW, tw(d, 22, 400)); }); });
   var lo = Math.min(0, rs, ro), hi = Math.max(0, rs, ro);
-  var bx0 = 420 + (lo < 0 ? 130 : 0), bx1 = W - PAD - 160;
+  var bx0 = Math.max(420, PAD + 26 + detailW + 36) + (lo < 0 ? 130 : 0), bx1 = W - PAD - 160;
   var sx_ = function (v) { return bx0 + (v - lo) / ((hi - lo) || 1) * (bx1 - bx0); };
   var rowH = 104, y0 = y;
   rows.forEach(function (r, i) {
     var ry = y0 + i * rowH;
     out += '<rect x="' + PAD + '" y="' + (ry + 11) + '" width="14" height="14" rx="3" fill="' + r.c + '"/>';
     out += T(PAD + 26, ry + 24, r.name, { size: 28, weight: 600, fill: t.ink });
-    out += T(PAD + 26, ry + 60, r.detail, { size: 22, fill: t.ink2 });
+    r.detail.forEach(function (d, k) { out += T(PAD + 26, ry + 60 + k * 30, d, { size: 22, fill: t.ink2 }); });
     var x0 = sx_(0), x1 = sx_(r.v);
     out += hbar(x0, x1, ry + 4, 28, r.c);
     var lx = r.v >= 0 ? x1 + 14 : x1 - 14;
@@ -528,7 +532,7 @@ function renderClosed(s, t, set) {
   });
   out += Ln(sx_(0), y0 - 10, sx_(0), y0 + rowH + 42, t.axis, 1.5);
 
-  y = y0 + 2 * rowH + 10;
+  y = y0 + 2 * rowH + 26;
   out += Ln(PAD, y, W - PAD, y, t.grid, 1.5);
   var cols = [
     { l: 'Calls profit', v: money(oPnl, true), c: oPnl >= 0 ? t.up : t.down, sub: 'on ' + money(cost) + ' paid' },
@@ -645,6 +649,7 @@ function renderPayoff(s, t, set) {
     out += T(xs(v), pb + 34, price(v), { size: 20, fill: t.ink2, anchor: 'middle', tnum: true });
   }
   out += T(pl, pb + 72, 'Stock price at expiry', { size: 20, fill: t.ink2 });
+  out += T(W - PAD, pb + 72, 'Value on expiration day. Before then, the calls are also worth time value.', { size: 20, fill: t.ink2, anchor: 'end' });
 
   /* Marker lines and labels */
   mk.forEach(function (q) {
