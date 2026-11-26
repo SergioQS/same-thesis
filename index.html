@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Same Thesis</title>
-<meta name="description" content="Chart cards for trade posts: a call position next to the same money in shares.">
+<meta name="description" content="Turn a trade post into an image: the calls next to the same money in shares.">
 <style>
 :root {
   color-scheme: dark;
@@ -23,23 +23,12 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font: 15px/1.5 var(--font);
-  -webkit-font-smoothing: antialiased;
-}
+body { background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
 
-.top {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-  padding: 26px 32px 22px; border-bottom: 1px solid var(--line);
-}
-.top h1 { margin: 0; font-size: 24px; font-weight: 600; color: var(--strong); letter-spacing: -0.015em; }
-.top p { margin: 2px 0 0; color: var(--muted); max-width: 60ch; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
 .btn {
   border: 1px solid var(--line); background: transparent; border-radius: 6px;
   padding: 7px 13px; font-size: 14px; font-weight: 500; cursor: pointer; line-height: 1.4;
@@ -47,105 +36,114 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn:hover { background: var(--hover); }
 .btn.primary { background: var(--strong); border-color: var(--strong); color: #1e1f22; }
 .btn.primary:hover { background: #ffffff; }
-.btn.quiet { border-color: transparent; color: var(--muted); padding: 4px 8px; }
-.btn.quiet:hover { color: var(--text); }
+.btn.quiet { border-color: transparent; color: var(--muted); padding: 7px 10px; }
+.btn.quiet:hover { color: var(--strong); background: var(--hover); }
 
-.layout { display: grid; grid-template-columns: 384px minmax(0, 1fr); min-height: calc(100vh - 96px); }
-.panel { background: var(--panel); border-right: 1px solid var(--line); padding: 20px 20px 40px; }
-.panel h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 10px; letter-spacing: 0.01em; }
+/* Header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; padding: 18px 28px; border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 20px; font-weight: 600; color: var(--strong); letter-spacing: -0.01em; }
+.top p { margin: 0; color: var(--muted); font-size: 14px; }
 
-.deck { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 2px; }
+/* Layout */
+.layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); min-height: calc(100vh - 74px); }
+.panel { background: var(--panel); border-right: 1px solid var(--line); padding: 18px 18px 40px; }
+.panel h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+
+/* Card list */
+.deck { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 2px; }
 .deck li { display: flex; align-items: center; border-radius: 6px; }
 .deck li:hover { background: var(--hover); }
 .deck li.on { background: var(--selected); }
-.deck .pick {
-  flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 7px 10px; cursor: pointer;
-  border-radius: 6px; display: flex; gap: 10px; align-items: baseline;
-}
+.deck .pick { flex: 1; min-width: 0; text-align: left; background: none; border: 0; padding: 7px 10px; cursor: pointer; border-radius: 6px; display: flex; gap: 10px; align-items: baseline; }
 .deck .pick b { font-weight: 500; color: var(--strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .deck .pick span { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .deck .del { background: none; border: 0; color: var(--muted); padding: 4px 10px; cursor: pointer; border-radius: 6px; font-size: 18px; line-height: 1; }
 .deck .del:hover { color: var(--strong); }
-.deck-tools { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
-.empty-deck { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.empty-deck { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+.adds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.examples { width: 100%; background: transparent; border: 1px solid transparent; color: var(--muted); padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.examples:hover { border-color: var(--line); color: var(--text); }
 
-.editor { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 12px; }
+/* Editor */
+.editor { border-top: 1px solid var(--line); margin-top: 14px; }
+.group { padding-top: 16px; }
+.group h3 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--strong); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
 .f { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .f.wide { grid-column: 1 / -1; }
 .f > span { font-size: 13px; color: var(--muted); }
-input, select, textarea {
-  background: var(--field); border: 1px solid transparent; border-radius: 5px; padding: 7px 9px; width: 100%; min-width: 0;
-}
+input, select, textarea { background: var(--field); border: 1px solid transparent; border-radius: 5px; padding: 7px 9px; width: 100%; min-width: 0; }
 input:hover, select:hover, textarea:hover { border-color: var(--line); }
 textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
-input[type=number] { font-variant-numeric: tabular-nums; }
 .rows { grid-column: 1 / -1; display: grid; gap: 6px; }
-.rows > span { font-size: 13px; color: var(--muted); }
 .rows table { border-collapse: collapse; width: 100%; table-layout: fixed; }
 .rows th { font-size: 12px; font-weight: 500; color: var(--muted); text-align: left; padding: 0 4px 4px 0; }
 .rows td { padding: 0 4px 4px 0; }
-.rows td:last-child { width: 30px; padding-right: 0; }
-.rows input, .rows select { padding: 6px 7px; font-size: 14px; }
+.rows th:last-child, .rows td:last-child { width: 30px; padding-right: 0; }
+.rows input { padding: 6px 7px; font-size: 14px; }
 .rows .x { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px 6px; border-radius: 4px; }
 .rows .x:hover { color: var(--strong); }
+.rows .btn.quiet { justify-self: start; padding: 4px 8px; }
 .hint { font-size: 13px; color: var(--muted); margin: 0; }
 
-.stage { padding: 24px 32px 48px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
-.stage-bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
-.stage-bar .f { width: auto; }
-.stage-bar .f input { width: 200px; }
+/* Preview */
+.stage { padding: 20px 28px 40px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.settings { padding-bottom: 4px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: 13px; color: var(--muted); }
+.set { display: flex; align-items: center; gap: 8px; }
+.set input { width: 190px; padding: 5px 8px; font-size: 14px; }
 .seg { display: inline-flex; background: var(--field); border-radius: 6px; padding: 2px; }
-.seg button { background: none; border: 0; padding: 5px 12px; border-radius: 5px; cursor: pointer; color: var(--muted); font-size: 14px; }
+.seg button { background: none; border: 0; padding: 4px 11px; border-radius: 5px; cursor: pointer; color: var(--muted); font-size: 13px; }
 .seg button[aria-pressed=true] { background: var(--selected); color: var(--strong); }
-#preview { margin: 0; width: 100%; max-width: 960px; }
+#preview { margin: 0; width: 100%; max-width: 760px; }
 #preview svg { display: block; width: 100%; height: auto; border-radius: 6px; }
-.empty-stage { border: 1px dashed var(--line); border-radius: 8px; padding: 56px 24px; text-align: center; color: var(--muted); max-width: 960px; }
-.problems { max-width: 960px; border-left: 2px solid var(--bad); padding: 10px 14px; background: rgba(236,70,71,0.08); border-radius: 0 6px 6px 0; }
+.empty-stage { border: 1px dashed var(--line); border-radius: 8px; padding: 56px 24px; text-align: center; color: var(--muted); }
+.problems { max-width: 760px; border-left: 2px solid var(--bad); padding: 10px 14px; background: rgba(236,70,71,0.08); border-radius: 0 6px 6px 0; }
 .problems p { margin: 0 0 4px; color: var(--strong); font-weight: 500; }
 .problems ul { margin: 0; padding-left: 18px; }
-#status { min-height: 1.5em; color: var(--muted); font-size: 14px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actions .sep { width: 1px; height: 22px; background: var(--line); margin: 0 6px; }
+#status { color: var(--muted); font-size: 14px; margin-left: 8px; }
+#status:empty { display: none; }
 
-.docs { border-top: 1px solid var(--line); padding: 36px 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 48px; max-width: 1280px; }
-.docs h2 { font-size: 17px; font-weight: 600; color: var(--strong); margin: 0 0 10px; }
-.docs p, .docs li { color: var(--text); max-width: 62ch; }
-.docs ol { padding-left: 20px; margin: 0 0 12px; }
-.docs dl { margin: 0; display: grid; gap: 10px; }
-.docs dt { color: var(--strong); font-weight: 500; }
-.docs dd { margin: 0; color: var(--muted); }
+/* How to use */
+.docs { border-top: 1px solid var(--line); padding: 28px 28px 56px; max-width: 760px; }
+.docs h2 { font-size: 15px; font-weight: 600; color: var(--strong); margin: 0 0 8px; }
+.docs ol { padding-left: 20px; margin: 0 0 10px; }
+.docs li { margin-bottom: 2px; }
+.docs p { color: var(--muted); margin: 0 0 16px; }
+.docs summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+.docs summary:hover { color: var(--text); }
+.docs details p { margin: 10px 0 0; }
 code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
-code { background: var(--field); padding: 1px 5px; border-radius: 4px; }
-pre { background: var(--field); padding: 12px 14px; border-radius: 6px; overflow: auto; margin: 8px 0 0; line-height: 1.5; }
+pre { background: var(--field); padding: 12px 14px; border-radius: 6px; overflow: auto; margin: 8px 0 0; line-height: 1.5; color: var(--text); }
 
-dialog {
-  background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
-  padding: 22px; width: min(720px, calc(100vw - 32px));
-}
+/* Dialogs */
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 22px; width: min(720px, calc(100vw - 32px)); }
 dialog::backdrop { background: rgba(0,0,0,0.55); }
 dialog h2 { margin: 0 0 6px; font-size: 18px; font-weight: 600; color: var(--strong); }
 dialog p { margin: 0 0 12px; color: var(--muted); }
 dialog textarea { min-height: 300px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
 dialog .row { justify-content: flex-end; margin-top: 14px; }
+.check { margin-right: auto; display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.check input { width: auto; }
 .dlg-error { color: var(--bad); margin: 8px 0 0; min-height: 1.4em; font-size: 14px; }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
   .panel { border-right: 0; border-bottom: 1px solid var(--line); }
-  .top { flex-direction: column; align-items: flex-start; padding: 20px 16px; }
-  .stage, .docs { padding-left: 16px; padding-right: 16px; }
+  .top, .stage, .docs { padding-left: 16px; padding-right: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <header class="top">
   <div>
     <h1>Same Thesis</h1>
-    <p>Chart cards for trade posts. A call position next to the same money in shares, ready to drop into Discord.</p>
+    <p>Turn a trade post into an image: the calls next to the same money in shares.</p>
   </div>
   <div class="row">
     <button class="btn" id="btn-import" type="button">Paste JSON</button>
-    <button class="btn" id="btn-ai" type="button">Instructions for an AI</button>
+    <button class="btn" id="btn-ai" type="button">AI instructions</button>
   </div>
 </header>
 
@@ -153,26 +151,35 @@ dialog .row { justify-content: flex-end; margin-top: 14px; }
   <aside class="panel" aria-label="Cards and editor">
     <h2>Cards</h2>
     <ol class="deck" id="deck"></ol>
-    <p class="empty-deck" id="deck-empty" hidden>No cards yet. Add one, load an example, or paste JSON.</p>
-    <div class="deck-tools">
-      <select id="new-type" aria-label="Card type"></select>
-      <button class="btn" id="btn-add" type="button">Add card</button>
+    <p class="empty-deck" id="deck-empty" hidden>No cards yet.</p>
+    <div class="adds">
+      <button class="btn" id="add-closed" type="button">New closed trade</button>
+      <button class="btn" id="add-payoff" type="button">New open position</button>
     </div>
-    <select id="examples" aria-label="Load an example"></select>
+    <select class="examples" id="examples" aria-label="Load an example"></select>
     <div class="editor" id="editor"></div>
   </aside>
 
   <section class="stage" aria-label="Preview">
-    <div class="stage-bar">
-      <div class="f"><span>Theme</span>
-        <div class="seg" role="group" aria-label="Card theme">
+    <div class="actions">
+      <button class="btn primary" id="btn-png" type="button">Download PNG</button>
+      <button class="btn" id="btn-copy" type="button">Copy image</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="btn quiet" id="btn-all" type="button">Download all</button>
+      <button class="btn quiet" id="btn-link" type="button">Copy link</button>
+      <button class="btn quiet" id="btn-json" type="button">Copy JSON</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </div>
+    <div class="settings">
+      <div class="set"><span id="theme-label">Theme</span>
+        <div class="seg" role="group" aria-labelledby="theme-label">
           <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
           <button type="button" data-theme="light" aria-pressed="false">Light</button>
         </div>
       </div>
-      <label class="f"><span>Footer</span><input id="footer" type="text" placeholder="Your name or channel"></label>
-      <div class="f"><span>Image size</span>
-        <div class="seg" role="group" aria-label="Image size">
+      <label class="set"><span>Footer</span><input id="footer" type="text" placeholder="Your name or channel"></label>
+      <div class="set"><span id="size-label">Size</span>
+        <div class="seg" role="group" aria-labelledby="size-label">
           <button type="button" data-scale="1" aria-pressed="false">1200 px</button>
           <button type="button" data-scale="2" aria-pressed="true">2400 px</button>
         </div>
@@ -180,67 +187,46 @@ dialog .row { justify-content: flex-end; margin-top: 14px; }
     </div>
     <div id="problems" class="problems" hidden></div>
     <figure id="preview"></figure>
-    <div class="row">
-      <button class="btn primary" id="btn-png" type="button">Download PNG</button>
-      <button class="btn" id="btn-copy" type="button">Copy image</button>
-      <button class="btn" id="btn-all" type="button">Download all cards</button>
-      <button class="btn" id="btn-link" type="button">Copy link to these cards</button>
-      <button class="btn" id="btn-json" type="button">Copy JSON</button>
-    </div>
-    <div id="status" role="status" aria-live="polite"></div>
   </section>
 </main>
 
 <section class="docs" aria-label="How to use">
-  <div>
-    <h2>Make a post's charts with an AI assistant</h2>
-    <ol>
-      <li>Click <b>Instructions for an AI</b> and copy them.</li>
-      <li>Paste them into ChatGPT, Claude or any assistant, then paste your post underneath.</li>
-      <li>Copy the JSON it replies with, click <b>Paste JSON</b> here, and load it.</li>
-      <li>Check each card, then download it or copy it straight into Discord.</li>
-    </ol>
-    <p>The assistant only fills in numbers. The math, the chart and the wording of each headline happen here, so the figures in the image always add up.</p>
-  </div>
-  <div>
-    <h2>Card types</h2>
-    <dl>
-      <dt>Closed trade</dt><dd>Return on the calls next to the return on the shares over the same days, and what the same money in shares would have made.</dd>
-      <dt>Calls vs shares at expiry</dt><dd>Return at expiry across stock prices, with breakeven and the price where the calls start beating shares. Handles averaging in and mixed strikes.</dd>
-      <dt>Price levels</dt><dd>Where the stock sits against targets, strikes, entries and buy zones, with the distance to each.</dd>
-      <dt>Market moves</dt><dd>The day's index and stock moves as bars.</dd>
-      <dt>Key numbers</dt><dd>Data releases and figures, next to what was expected.</dd>
-    </dl>
-  </div>
-  <div>
-    <h2>Automate it</h2>
-    <p>Everything runs in your browser. Nothing is sent anywhere. Open the page with cards in the address, either as URL-encoded JSON or base64url:</p>
-    <pre>same-thesis.html#json=[{"type":"closed",...}]
-same-thesis.html#cards=&lt;base64url JSON&gt;</pre>
-    <p>A script or browser agent can also drive it directly:</p>
+  <h2>Make the images with an AI assistant</h2>
+  <ol>
+    <li>Copy the <b>AI instructions</b> into ChatGPT or Claude, then paste the post underneath.</li>
+    <li>Paste its reply into <b>Paste JSON</b>.</li>
+    <li>Check each card, then download it or copy it into Discord.</li>
+  </ol>
+  <p>The assistant only copies numbers from the post. Every calculation and headline is done here, and nothing leaves your browser.</p>
+  <details>
+    <summary>For scripts and browser agents</summary>
+    <p>Load cards from the address, as URL-encoded JSON or base64url:</p>
+    <pre>#json=[{"type":"closed",...}]
+#cards=&lt;base64url JSON&gt;</pre>
+    <p>Or call the page directly:</p>
     <pre>await SameThesis.ready;
 SameThesis.load([{ type: "closed", ... }]);
 const blob = await SameThesis.png(0, 2);
 const dataUrl = await SameThesis.dataURL(0);
 const problems = SameThesis.validate({ type: "payoff", ... });</pre>
-  </div>
+  </details>
 </section>
 
 <dialog id="dlg-import" aria-labelledby="import-title">
   <h2 id="import-title">Paste JSON</h2>
-  <p>One card, a list of cards, or the reply from your AI assistant. Code fences are fine.</p>
+  <p>One card, a list of cards, or your assistant's whole reply.</p>
   <textarea id="import-text" spellcheck="false" aria-label="Card JSON"></textarea>
   <p class="dlg-error" id="import-error" role="alert"></p>
   <div class="row">
-    <label class="row" style="margin-right:auto"><input type="checkbox" id="import-replace" style="width:auto"> Replace current cards</label>
+    <label class="check"><input type="checkbox" id="import-replace"> Replace current cards</label>
     <button class="btn" type="button" data-close>Cancel</button>
     <button class="btn primary" type="button" id="import-go">Load cards</button>
   </div>
 </dialog>
 
 <dialog id="dlg-ai" aria-labelledby="ai-title">
-  <h2 id="ai-title">Instructions for an AI</h2>
-  <p>Paste these into your assistant, then your post underneath. It will reply with JSON for this page.</p>
+  <h2 id="ai-title">AI instructions</h2>
+  <p>Paste these into your assistant, then the post underneath. It replies with JSON for this page.</p>
   <textarea id="ai-text" readonly spellcheck="false" aria-label="Instructions"></textarea>
   <div class="row">
     <button class="btn" type="button" data-close>Close</button>
@@ -269,11 +255,11 @@ document.documentElement.style.setProperty('--font', STACK);
 var THEMES = {
   dark: {
     bg: '#1e1f22', ink: '#f2f3f5', ink2: '#a3a7ae', grid: '#2d2f34', axis: '#4b4e55',
-    shares: '#338ced', calls: '#e76624', up: '#2bb0a6', down: '#ec4647', neutral: '#62666e', faint: '#3c3f45'
+    shares: '#338ced', calls: '#e76624', up: '#2bb0a6', down: '#ec4647'
   },
   light: {
     bg: '#ffffff', ink: '#1a1b1e', ink2: '#62656b', grid: '#e8e8ea', axis: '#c4c6ca',
-    shares: '#257de0', calls: '#f47230', up: '#0a8f86', down: '#d93b3c', neutral: '#a7aab0', faint: '#d9dbde'
+    shares: '#257de0', calls: '#f47230', up: '#0a8f86', down: '#d93b3c'
   }
 };
 
@@ -281,109 +267,73 @@ var W = 1200, PAD = 64, MINUS = '−';
 
 /* ---------- Example cards, taken from real posts. Remove or replace before publishing. ---------- */
 var EXAMPLES = [
-  { label: 'Closed trades: VST, TSM, APP, AMZN', cards: [
+  { label: 'Closed: VST, TSM, APP, AMZN', cards: [
     { type: 'closed', status: 'Closed', ticker: 'VST', name: 'Vistra', contract: 'Sep 17 2027 $160 calls', contracts: 1, shares: { entry: 137, exit: 160 }, calls: { entry: 20.12, exit: 32 }, days: 12 },
     { type: 'closed', status: 'Closed', ticker: 'TSM', name: 'Taiwan Semiconductor', contract: 'Sep 17 2027 $500 calls', contracts: 1, shares: { entry: 427.04, exit: 470.07 }, calls: { entry: 56.5, exit: 66.97 }, days: 45 },
     { type: 'closed', status: 'Closed', ticker: 'APP', name: 'AppLovin', contract: 'Jun 17 2027 $330 calls', contracts: 1, shares: { entry: 307, exit: 355 }, calls: { entry: 64.6, exit: 85 }, days: 37 },
     { type: 'closed', status: 'Closed', ticker: 'AMZN', name: 'Amazon', contract: 'Sep 17 2027 $260 calls', contracts: 1, shares: { entry: 246, exit: 271 }, calls: { entry: 36.1, exit: 48 }, days: 47 }
   ] },
-  { label: 'IREN, added Nov 12', cards: [
+  { label: 'Opened: APP', cards: [
+    { type: 'payoff', status: 'Opened', ticker: 'APP', name: 'AppLovin', date: '2026-09-29', price: 306, strike: 330, expiry: '2027-06-17',
+      lots: [ { stock: 306, premium: 64.6, contracts: 1 } ], marks: [ { label: 'Avg target', price: 500 } ] }
+  ] },
+  { label: 'Added: IREN, three buys', cards: [
     { type: 'payoff', status: 'Added', ticker: 'IREN', name: 'IREN Limited', date: '2026-11-12', price: 19.5, strike: 40, expiry: '2028-09-15',
       lots: [ { stock: 35, premium: 14.55, contracts: 2 }, { stock: 27.5, premium: 11.13, contracts: 2 }, { stock: 19.5, premium: 6.5, contracts: 2 } ],
-      marks: [ { label: 'Goldman', price: 30 }, { label: 'Cantor', price: 47 }, { label: 'JPMorgan', price: 55 } ] },
-    { type: 'levels', status: 'Added', ticker: 'IREN', name: 'IREN Limited', date: '2026-11-12', price: 19.5,
-      levels: [ { label: 'JPMorgan target', price: 55, kind: 'target' }, { label: 'Cantor target', price: 47, kind: 'target' },
-        { label: '$40 strike', price: 40, kind: 'strike' }, { label: 'First buy', price: 35, kind: 'entry' },
-        { label: 'Goldman target', price: 30, kind: 'target' }, { label: 'Second buy', price: 27.5, kind: 'entry' } ] }
+      marks: [ { label: 'Goldman', price: 30 }, { label: 'Cantor', price: 47 }, { label: 'JPMorgan', price: 55 } ] }
   ] },
-  { label: 'NVDA, opened and added', cards: [
+  { label: 'Added: NVDA, two buys', cards: [
     { type: 'payoff', status: 'Added', ticker: 'NVDA', name: 'NVIDIA', date: '2026-11-11', price: 174, strike: 200, expiry: '2028-01-21',
       lots: [ { stock: 176, premium: 28, contracts: 1 }, { stock: 174, premium: 26.6, contracts: 1 } ],
       marks: [ { label: 'Lowest target', price: 180 }, { label: 'Base case', price: 238 } ] }
   ] },
-  { label: 'NBIS, two strikes', cards: [
+  { label: 'Added: NBIS, two strikes', cards: [
     { type: 'payoff', status: 'Added', ticker: 'NBIS', name: 'Nebius Group', date: '2026-11-13', price: 129, expiry: '2027-09-17',
       lots: [ { stock: 176, premium: 44.38, contracts: 1, strike: 220 }, { stock: 129, premium: 25, contracts: 1, strike: 200 } ],
       marks: [ { label: 'Avg target', price: 278 } ] }
-  ] },
-  { label: 'AVGO, buy zone and targets', cards: [
-    { type: 'levels', status: 'Added', ticker: 'AVGO', name: 'Broadcom', price: 356,
-      levels: [ { label: 'Highest target', price: 715, kind: 'target' }, { label: 'Bernstein', price: 575, kind: 'target' },
-        { label: 'Average target', price: 531, kind: 'target' }, { label: 'UBS', price: 470, kind: 'target' },
-        { label: '$450 strike', price: 450, kind: 'strike' }, { label: '$400 strike', price: 400, kind: 'strike' },
-        { label: 'Lowest target', price: 350, kind: 'target' }, { label: 'Buy zone', price: 330, to: 340, kind: 'zone' } ] }
-  ] },
-  { label: 'Daily analysis, Nov 25', cards: [
-    { type: 'movers', status: 'Daily market analysis', title: "Today's numbers", date: '2026-11-25',
-      items: [ { label: 'S&P 500', change: -2.8, group: 'Indexes' }, { label: 'Nasdaq', change: -4.2, group: 'Indexes' }, { label: 'Dow', change: -1.5, group: 'Indexes' },
-        { label: 'Nvidia', change: -8.5, detail: '$142', group: 'Stocks' }, { label: 'Micron', change: -12, group: 'Stocks' }, { label: 'AMD', change: -9, group: 'Stocks' },
-        { label: 'Dell', change: -7, group: 'Stocks' }, { label: 'Anthropic', change: -3.5, detail: '$79', group: 'Stocks' }, { label: 'HP', change: 11, group: 'Stocks' } ] },
-    { type: 'stats', status: 'Daily market analysis', title: 'What hit the market', date: '2026-11-25',
-      items: [ { label: 'PCE inflation, year over year', value: 3.8, unit: '%', note: 'Highest since 2023' },
-        { label: 'Core PCE, year over year', value: 3.3, unit: '%', expected: 3.2 },
-        { label: 'GDP growth, last quarter', value: 4.3, unit: '%', expected: 3.5 },
-        { label: 'Odds of a December hike', value: 98, unit: '%', note: 'Fed meets December 9' },
-        { label: '10-year Treasury yield', value: 4.82, unit: '%', note: 'Down from above 5.1% this month' },
-        { label: 'Oil', value: 83, prefix: '$', note: 'Per barrel' } ] }
   ] }
 ];
 
 /* ---------- Card types and their form fields ---------- */
+var HEADLINE = { l: 'Headline', fields: [ { k: 'headline', l: 'Optional. Leave empty to use the one written from the numbers.', t: 'textarea', wide: true } ] };
 var TYPES = {
-  closed: { label: 'Closed trade', fields: [
-    { k: 'status', l: 'Status', t: 'text', ph: 'Closed' },
-    { k: 'ticker', l: 'Ticker', t: 'text', ph: 'VST' },
-    { k: 'name', l: 'Company', t: 'text', ph: 'Vistra' },
-    { k: 'contract', l: 'Contract', t: 'text', ph: 'Sep 17 2027 $160 calls', wide: true },
-    { k: 'contracts', l: 'Contracts', t: 'number' },
-    { k: 'days', l: 'Days held', t: 'number' },
-    { k: 'shares.entry', l: 'Stock at entry', t: 'number' },
-    { k: 'shares.exit', l: 'Stock at exit', t: 'number' },
-    { k: 'calls.entry', l: 'Premium paid', t: 'number' },
-    { k: 'calls.exit', l: 'Premium at exit', t: 'number' },
-    { k: 'date', l: 'Date', t: 'date' },
-    { k: 'headline', l: 'Headline', t: 'textarea', wide: true, auto: true }
+  closed: { label: 'Closed trade', groups: [
+    { l: 'Trade', fields: [
+      { k: 'status', l: 'Status', t: 'text', ph: 'Closed' },
+      { k: 'ticker', l: 'Ticker', t: 'text', ph: 'VST' },
+      { k: 'name', l: 'Company', t: 'text', ph: 'Vistra' },
+      { k: 'date', l: 'Date', t: 'date' },
+      { k: 'contract', l: 'Contract', t: 'text', ph: 'Sep 17 2027 $160 calls', wide: true },
+      { k: 'contracts', l: 'Contracts', t: 'number' },
+      { k: 'days', l: 'Days held', t: 'number' }
+    ] },
+    { l: 'Prices', fields: [
+      { k: 'shares.entry', l: 'Stock at entry', t: 'number' },
+      { k: 'shares.exit', l: 'Stock at exit', t: 'number' },
+      { k: 'calls.entry', l: 'Premium paid', t: 'number' },
+      { k: 'calls.exit', l: 'Premium at exit', t: 'number' }
+    ] },
+    HEADLINE
   ] },
-  payoff: { label: 'Calls vs shares at expiry', fields: [
-    { k: 'status', l: 'Status', t: 'text', ph: 'Opened or Added' },
-    { k: 'ticker', l: 'Ticker', t: 'text', ph: 'IREN' },
-    { k: 'name', l: 'Company', t: 'text', ph: 'IREN Limited' },
-    { k: 'price', l: 'Stock price now', t: 'number' },
-    { k: 'strike', l: 'Strike', t: 'number' },
-    { k: 'expiry', l: 'Expiry', t: 'date' },
-    { k: 'date', l: 'Date of post', t: 'date' },
-    { k: 'lots', l: 'Purchases', t: 'rows', note: 'One row per buy. Add a strike only if it differs from the one above.',
-      cols: [ { k: 'stock', l: 'Stock', t: 'number' }, { k: 'premium', l: 'Premium', t: 'number' }, { k: 'contracts', l: 'Qty', t: 'number' }, { k: 'strike', l: 'Strike', t: 'number' } ] },
-    { k: 'marks', l: 'Prices to mark', t: 'rows', note: 'Optional, such as analyst targets.',
-      cols: [ { k: 'label', l: 'Label', t: 'text' }, { k: 'price', l: 'Price', t: 'number' } ] },
-    { k: 'headline', l: 'Headline', t: 'textarea', wide: true, auto: true }
-  ] },
-  levels: { label: 'Price levels', fields: [
-    { k: 'status', l: 'Status', t: 'text', ph: 'Watching' },
-    { k: 'ticker', l: 'Ticker', t: 'text', ph: 'AVGO' },
-    { k: 'name', l: 'Company', t: 'text', ph: 'Broadcom' },
-    { k: 'price', l: 'Stock price now', t: 'number' },
-    { k: 'date', l: 'Date', t: 'date' },
-    { k: 'levels', l: 'Levels', t: 'rows', note: 'For a zone, fill both Price and To.',
-      cols: [ { k: 'label', l: 'Label', t: 'text' }, { k: 'price', l: 'Price', t: 'number' }, { k: 'to', l: 'To', t: 'number' },
-        { k: 'kind', l: 'Kind', t: 'select', options: [ 'target', 'strike', 'entry', 'zone', 'stop', 'ref' ] } ] },
-    { k: 'headline', l: 'Headline', t: 'textarea', wide: true, auto: true }
-  ] },
-  movers: { label: 'Market moves', fields: [
-    { k: 'status', l: 'Status', t: 'text', ph: 'Daily market analysis' },
-    { k: 'title', l: 'Title', t: 'text', ph: "Today's numbers" },
-    { k: 'date', l: 'Date', t: 'date' },
-    { k: 'items', l: 'Moves', t: 'rows', note: 'Change in percent: -2.8 means down 2.8%.',
-      cols: [ { k: 'label', l: 'Name', t: 'text' }, { k: 'change', l: 'Change %', t: 'number' }, { k: 'detail', l: 'Detail', t: 'text' }, { k: 'group', l: 'Group', t: 'text' } ] },
-    { k: 'headline', l: 'Headline', t: 'textarea', wide: true, auto: true }
-  ] },
-  stats: { label: 'Key numbers', fields: [
-    { k: 'status', l: 'Status', t: 'text', ph: 'Daily market analysis' },
-    { k: 'title', l: 'Title', t: 'text', ph: 'What hit the market' },
-    { k: 'date', l: 'Date', t: 'date' },
-    { k: 'items', l: 'Numbers', t: 'rows',
-      cols: [ { k: 'label', l: 'Label', t: 'text' }, { k: 'value', l: 'Value', t: 'number' }, { k: 'prefix', l: 'Before', t: 'text' }, { k: 'unit', l: 'After', t: 'text' }, { k: 'expected', l: 'Expected', t: 'number' }, { k: 'note', l: 'Note', t: 'text' } ] },
-    { k: 'headline', l: 'Headline', t: 'textarea', wide: true }
+  payoff: { label: 'Open position', groups: [
+    { l: 'Position', fields: [
+      { k: 'status', l: 'Status', t: 'text', ph: 'Opened or Added' },
+      { k: 'ticker', l: 'Ticker', t: 'text', ph: 'IREN' },
+      { k: 'name', l: 'Company', t: 'text', ph: 'IREN Limited' },
+      { k: 'date', l: 'Date of post', t: 'date' },
+      { k: 'strike', l: 'Strike', t: 'number' },
+      { k: 'expiry', l: 'Expiry', t: 'date' },
+      { k: 'price', l: 'Stock price now', t: 'number' }
+    ] },
+    { l: 'Purchases', note: 'One row per buy. Fill in Strike only when it differs from the one above.', fields: [
+      { k: 'lots', l: 'Purchase', t: 'rows',
+        cols: [ { k: 'stock', l: 'Stock', t: 'number' }, { k: 'premium', l: 'Premium', t: 'number' }, { k: 'contracts', l: 'Qty', t: 'number' }, { k: 'strike', l: 'Strike', t: 'number' } ] }
+    ] },
+    { l: 'Prices to mark', note: 'Optional, such as analyst targets or a base case.', fields: [
+      { k: 'marks', l: 'Mark', t: 'rows',
+        cols: [ { k: 'label', l: 'Label', t: 'text' }, { k: 'price', l: 'Price', t: 'number' } ] }
+    ] },
+    HEADLINE
   ] }
 };
 
@@ -414,18 +364,6 @@ function pct(f, d) {
   var p = f * 100, a = Math.round(Math.abs(p) * Math.pow(10, d)) / Math.pow(10, d);
   return (a === 0 ? '' : (p > 0 ? '+' : MINUS)) + commas(a, d) + '%';
 }
-function decimalsOf(v) {
-  var s = String(v); var i = s.indexOf('.');
-  return i < 0 ? 0 : Math.min(2, s.length - i - 1);
-}
-function change(v) {
-  var d = decimalsOf(v), a = Math.abs(v);
-  return (a === 0 ? '' : (v > 0 ? '+' : MINUS)) + commas(a, d) + '%';
-}
-function figure(v, prefix, unit) {
-  var d = decimalsOf(v);
-  return (v < 0 ? MINUS : '') + (prefix || '') + commas(Math.abs(v), d) + (unit || '');
-}
 function parseDate(s) {
   if (!s) return null;
   var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s).trim());
@@ -433,9 +371,8 @@ function parseDate(s) {
   var d = new Date(s);
   return isNaN(d) ? null : new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
 }
-function fmtDate(d, long) {
-  return d.toLocaleDateString('en-US', long ? { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }
-    : { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+function fmtDate(d) {
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 function todayUTC() { var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
 function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
@@ -450,7 +387,6 @@ function clone(x) { return JSON.parse(JSON.stringify(x)); }
 /* ---------- Text measuring and SVG primitives ---------- */
 var mctx = document.createElement('canvas').getContext('2d');
 function tw(s, size, weight) { mctx.font = (weight || 400) + ' ' + size + 'px ' + STACK; return mctx.measureText(String(s)).width; }
-function fit(s, size, weight, maxW, min) { while (size > min && tw(s, size, weight) > maxW) size -= 2; return size; }
 function wrap(text, size, weight, maxW) {
   var words = String(text).split(/\s+/).filter(Boolean), lines = [], cur = '';
   words.forEach(function (w) {
@@ -529,7 +465,7 @@ function bottom(s, t, y, settings) {
   var out = '';
   if (foot) out += T(PAD, by, foot, { size: 22, weight: 500, fill: t.ink2 });
   var d = parseDate(s.date);
-  var right = (d && s.type !== 'movers' && s.type !== 'stats' ? fmtDate(d) + '. ' : '') + 'Not financial advice';
+  var right = (d ? fmtDate(d) + '. ' : '') + 'Not financial advice';
   out += T(W - PAD, by, right, { size: 22, fill: t.ink2, anchor: 'end' });
   return { svg: out, H: H };
 }
@@ -538,7 +474,7 @@ function bottom(s, t, y, settings) {
 function validate(s) {
   var p = [];
   if (!s || typeof s !== 'object') return [ 'This card is not an object.' ];
-  if (!TYPES[s.type]) return [ 'Unknown card type "' + s.type + '". Use one of: ' + Object.keys(TYPES).join(', ') + '.' ];
+  if (!TYPES[s.type]) return [ 'Unknown card type "' + s.type + '". This page makes closed and payoff cards.' ];
   function need(path, label) { if (!(num(getPath(s, path)) > 0)) p.push(label + ' is missing or not above zero.'); }
   if (s.type === 'closed') {
     need('shares.entry', 'Stock at entry'); need('shares.exit', 'Stock at exit');
@@ -551,27 +487,8 @@ function validate(s) {
       if (!(num(l.stock) > 0)) p.push('Purchase ' + n + ': stock price is missing.');
       if (!(num(l.premium) > 0)) p.push('Purchase ' + n + ': premium is missing.');
       if (!(num(l.contracts) > 0)) p.push('Purchase ' + n + ': number of contracts is missing.');
-      if (!(num(l.strike) > 0) && !(num(s.strike) > 0)) p.push('Purchase ' + n + ': no strike, and no strike on the card.');
     });
-  }
-  if (s.type === 'levels') {
-    need('price', 'Stock price now');
-    if (!Array.isArray(s.levels) || !s.levels.length) p.push('Add at least one level.');
-    else s.levels.forEach(function (l, i) { if (!(num(l.price) > 0)) p.push('Level ' + (i + 1) + ': price is missing.'); });
-  }
-  if (s.type === 'movers') {
-    if (!Array.isArray(s.items) || !s.items.length) p.push('Add at least one move.');
-    else s.items.forEach(function (it, i) {
-      if (!it.label) p.push('Move ' + (i + 1) + ': name is missing.');
-      if (!ok(num(it.change))) p.push('Move ' + (i + 1) + ': change is missing.');
-    });
-  }
-  if (s.type === 'stats') {
-    if (!Array.isArray(s.items) || !s.items.length) p.push('Add at least one number.');
-    else s.items.forEach(function (it, i) {
-      if (!it.label) p.push('Number ' + (i + 1) + ': label is missing.');
-      if (!ok(num(it.value))) p.push('Number ' + (i + 1) + ': value is missing.');
-    });
+    if (!(num(s.strike) > 0) && s.lots.some(function (l) { return !(num(l.strike) > 0); })) p.push('Strike is missing.');
   }
   return p;
 }
@@ -781,154 +698,13 @@ function renderPayoff(s, t, set) {
   return { body: out + b.svg, H: b.H, headline: h.headline };
 }
 
-/* ---------- Card: price levels ---------- */
-function renderLevels(s, t, set) {
-  var now = num(s.price);
-  var lv = s.levels.map(function (l) {
-    var a = num(l.price), b = num(l.to);
-    var zone = ok(b) && b > 0 && b !== a;
-    return { label: l.label || '', lo: zone ? Math.min(a, b) : a, hi: zone ? Math.max(a, b) : a, zone: zone, kind: zone ? 'zone' : (l.kind || 'ref') };
-  });
-
-  var above = lv.filter(function (l) { return l.lo > now; }).sort(function (a, b) { return a.lo - b.lo; })[0];
-  var below = lv.filter(function (l) { return l.hi < now; }).sort(function (a, b) { return b.hi - a.hi; })[0];
-  var nm = s.ticker || s.name || 'The stock';
-  var head = nm + ' is at ' + price(now) + '.';
-  if (above) head += ' Next level up: ' + (above.label || 'level') + ', ' + pct(above.lo / now - 1) + '.';
-  if (below) head += ' Next level down: ' + (below.label || 'level') + ', ' + pct(below.hi / now - 1) + '.';
-
-  var h = top(s, t, 'Distance from ' + price(now) + ' to each level.', head), out = h.svg, y = h.y + 44;
-
-  /* An evenly spaced ladder, highest price first, with today's price slotted in.
-     Bar length is the percent distance from today's price, so near and far levels stay readable. */
-  var rows = lv.map(function (l) { return { l: l, key: (l.lo + l.hi) / 2, a: l.lo / now - 1, b: l.hi / now - 1 }; });
-  rows.push({ l: { label: 'Now', lo: now, hi: now, kind: 'now' }, key: now, a: 0, b: 0 });
-  rows.sort(function (p, q) { return q.key - p.key || (q.l.kind === 'now' ? -1 : 1); });
-
-  var lo = Math.min(0, Math.min.apply(null, rows.map(function (r) { return r.a; })));
-  var hi = Math.max(0, Math.max.apply(null, rows.map(function (r) { return r.b; })));
-  var zl = 560 + (lo < 0 ? 150 : 0), zr = W - PAD - (hi > 0 ? 130 : 0);
-  var xs = function (v) { return zl + (v - lo) / ((hi - lo) || 1) * (zr - zl); };
-  var barFill = { target: t.neutral, ref: t.faint, strike: t.calls, entry: t.shares, stop: t.down, zone: t.faint };
-  var rowH = 58, y0 = y + 10;
-
-  rows.forEach(function (r, i) {
-    var l = r.l, k = l.kind, cy = y0 + i * rowH + rowH / 2;
-    var strong = k === 'now' || k === 'strike' || k === 'entry' || k === 'stop';
-    var ptxt = l.lo === l.hi ? price(l.lo) : price(l.lo) + '–' + price(l.hi);
-    var psize = fit(ptxt, 26, 600, 190, 18);
-    out += T(PAD + 190, cy + 9, ptxt, { size: psize, weight: 600, fill: t.ink, anchor: 'end', tnum: true });
-    var lsize = fit(l.label, 24, strong ? 500 : 400, 560 - (PAD + 214) - 24, 18);
-    out += T(PAD + 214, cy + 9, l.label, { size: lsize, weight: strong ? 500 : 400, fill: strong ? t.ink : t.ink2 });
-    if (k === 'now') {
-      out += '<circle cx="' + rd(xs(0)) + '" cy="' + rd(cy) + '" r="9" fill="' + t.ink + '" stroke="' + t.bg + '" stroke-width="3"/>';
-      return;
-    }
-    var x0 = k === 'zone' ? xs(r.a) : xs(0), x1 = k === 'zone' ? xs(r.b) : xs(r.b);
-    if (k === 'zone') {
-      var left = Math.min(x0, x1), right = Math.max(x0, x1);
-      out += '<rect x="' + rd(left) + '" y="' + rd(cy - 12) + '" width="' + rd(Math.max(right - left, 8)) + '" height="24" rx="4" fill="' + barFill.zone + '"/>';
-      var both = pct(r.b) + ' to ' + pct(r.a);
-      var tipR = r.b >= 0 ? right : left;
-      out += T(r.b >= 0 ? tipR + 14 : left - 14, cy + 9, both, { size: 24, weight: 600, fill: t.ink, anchor: r.b >= 0 ? 'start' : 'end', tnum: true });
-    } else {
-      out += hbar(x0, x1, cy - 12, 24, barFill[k] || barFill.ref);
-      out += T(r.b >= 0 ? x1 + 14 : x1 - 14, cy + 9, pct(r.b), { size: 24, weight: 600, fill: t.ink, anchor: r.b >= 0 ? 'start' : 'end', tnum: true });
-    }
-  });
-  out += Ln(xs(0), y0 + 4, xs(0), y0 + rows.length * rowH - 4, t.axis, 1.5);
-  y = y0 + rows.length * rowH;
-  var b = bottom(s, t, y, set);
-  return { body: out + b.svg, H: b.H, headline: h.headline };
-}
-
-/* ---------- Card: market moves ---------- */
-function renderMovers(s, t, set) {
-  var items = s.items.map(function (it) { return { label: it.label, v: num(it.change), detail: it.detail || '', group: it.group || '' }; });
-  var dn = items.filter(function (i) { return i.v < 0; }).length, up = items.filter(function (i) { return i.v > 0; }).length;
-  var head = '';
-  if (dn > up) { var w = items.slice().sort(function (a, b) { return a.v - b.v; })[0]; head = dn + ' of ' + items.length + ' fell. The biggest drop: ' + w.label + ', ' + change(w.v) + '.'; }
-  else if (up > dn) { var bst = items.slice().sort(function (a, b) { return b.v - a.v; })[0]; head = up + ' of ' + items.length + ' rose. The biggest gain: ' + bst.label + ', ' + change(bst.v) + '.'; }
-  var d = parseDate(s.date);
-  var sub = d ? fmtDate(d, true) : '';
-  var h = top(s, t, sub, head), out = h.svg, y = h.y + 40;
-
-  var lo = Math.min(0, Math.min.apply(null, items.map(function (i) { return i.v; })));
-  var hi = Math.max(0, Math.max.apply(null, items.map(function (i) { return i.v; })));
-  var detailEnd = PAD + 300 + Math.max.apply(null, items.map(function (i) { return i.detail ? tw(i.detail, 24, 400) : 0; }));
-  var zl = Math.max(470, detailEnd + 30) + (lo < 0 ? 110 : 0), zr = W - PAD - (hi > 0 ? 110 : 0);
-  var xs = function (v) { return zl + (v - lo) / ((hi - lo) || 1) * (zr - zl); };
-  var startY = y, lastGroup = null, rowH = 58;
-  var zeroTop = null;
-  items.forEach(function (it) {
-    if (it.group && it.group !== lastGroup) {
-      y += lastGroup === null ? 28 : 46;
-      out += T(PAD, y, it.group, { size: 22, weight: 500, fill: t.ink2 });
-      y += 8;
-      lastGroup = it.group;
-    }
-    var cy = y + rowH / 2;
-    if (zeroTop === null) zeroTop = y + 6;
-    out += T(PAD, cy + 9, it.label, { size: 26, weight: 500, fill: t.ink });
-    if (it.detail) out += T(PAD + 300, cy + 9, it.detail, { size: 24, fill: t.ink2, tnum: true });
-    var x0 = xs(0), x1 = xs(it.v);
-    out += hbar(x0, x1, cy - 12, 24, it.v >= 0 ? t.up : t.down);
-    out += T(it.v >= 0 ? x1 + 14 : x1 - 14, cy + 9, change(it.v), { size: 26, weight: 600, fill: t.ink, anchor: it.v >= 0 ? 'start' : 'end', tnum: true });
-    y += rowH;
-  });
-  out += Ln(xs(0), zeroTop, xs(0), y - 6, t.axis, 1.5);
-  var b = bottom(s, t, y, set);
-  return { body: out + b.svg, H: b.H, headline: h.headline };
-}
-
-/* ---------- Card: key numbers ---------- */
-function renderStats(s, t, set) {
-  var d = parseDate(s.date);
-  var h = top(s, t, d ? fmtDate(d, true) : '', ''), out = h.svg, y = h.y + 30;
-  var n = s.items.length, cols = n === 1 ? 1 : n === 2 || n === 4 ? 2 : 3;
-  var cw = (W - 2 * PAD) / cols, gap = 40;
-  var rowsCount = Math.ceil(n / cols);
-  for (var r = 0; r < rowsCount; r++) {
-    var cells = s.items.slice(r * cols, r * cols + cols);
-    var lines = cells.map(function (it) { return wrap(it.label, 24, 400, cw - gap); });
-    var labH = Math.max.apply(null, lines.map(function (l) { return l.length; })) * 32;
-    var rowTop = y + 24;
-    out += Ln(PAD, y, W - PAD, y, t.grid, 1.5);
-    var used = 0;
-    cells.forEach(function (it, i) {
-      var x = PAD + i * cw, yy = rowTop;
-      lines[i].forEach(function (ln) { yy += 30; out += T(x, yy, ln, { size: 24, fill: t.ink2 }); });
-      yy = rowTop + labH + 70;
-      var v = num(it.value);
-      var vs = figure(v, it.prefix, it.unit);
-      out += T(x, yy, vs, { size: fit(vs, 64, 600, cw - gap, 40), weight: 600, fill: t.ink });
-      yy += 44;
-      var e = num(it.expected);
-      if (ok(e)) {
-        var diff = v - e, dd = Math.max(decimalsOf(v), decimalsOf(e));
-        var dtxt = diff === 0 ? 'in line with' : (diff > 0 ? '+' : MINUS) + commas(Math.abs(diff), dd) + (it.unit === '%' ? ' pts' : '') + ' vs';
-        out += T(x, yy, dtxt + ' ' + figure(e, it.prefix, it.unit) + ' expected', { size: 22, weight: 500, fill: t.ink });
-        yy += 32;
-      }
-      if (it.note) {
-        wrap(it.note, 22, 400, cw - gap).forEach(function (ln) { out += T(x, yy, ln, { size: 22, fill: t.ink2 }); yy += 30; });
-      }
-      used = Math.max(used, yy - y);
-    });
-    y += used + 18;
-  }
-  var b = bottom(s, t, y - 30, set);
-  return { body: out + b.svg, H: b.H, headline: h.headline };
-}
-
-var RENDER = { closed: renderClosed, payoff: renderPayoff, levels: renderLevels, movers: renderMovers, stats: renderStats };
+var RENDER = { closed: renderClosed, payoff: renderPayoff };
 
 /* ---------- Build a whole card ---------- */
 function normalize(s) {
   s = clone(s || {});
   if (s.option && !s.calls) { s.calls = s.option; delete s.option; }
   if (s.type === 'closed') { s.shares = s.shares || {}; s.calls = s.calls || {}; }
-  if (Array.isArray(s.levels)) s.levels.forEach(function (l) { if (l.from !== undefined && l.price === undefined) { l.price = l.from; } delete l.from; });
   return s;
 }
 function build(spec, opts) {
@@ -941,7 +717,7 @@ function build(spec, opts) {
   var r;
   try { r = RENDER[s.type](s, t, set); }
   catch (e) { return { problems: [ 'This card could not be drawn: ' + e.message ] }; }
-  var label = r.headline || (s.name || s.title || s.type);
+  var label = r.headline || s.name || s.ticker || s.type;
   var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + r.H + '" viewBox="0 0 ' + W + ' ' + r.H +
     '" role="img" aria-label="' + esc(label) + '" font-family=\'' + STACK + '\'>' +
     (opts.embedFont ? '<style>' + FONT_CSS + '</style>' : '') +
@@ -996,7 +772,7 @@ function restore() {
   try {
     var raw = localStorage.getItem(KEY); if (!raw) return false;
     var v = JSON.parse(raw);
-    if (v && Array.isArray(v.cards)) { state.cards = v.cards; state.active = v.active || 0; Object.assign(state.settings, v.settings || {}); return true; }
+    if (v && Array.isArray(v.cards)) { state.cards = v.cards.filter(function (c) { return c && TYPES[c.type]; }); state.active = v.active || 0; Object.assign(state.settings, v.settings || {}); return true; }
   } catch (e) { /* ignore */ }
   return false;
 }
@@ -1052,9 +828,13 @@ function setStatus(msg) {
   clearTimeout(statusTimer);
   statusTimer = setTimeout(function () { $('status').textContent = ''; }, 6000);
 }
+/* Keep only card types this page makes; report how many were dropped. */
+function supported(cards) {
+  var keep = cards.filter(function (c) { return c && TYPES[c.type]; });
+  return { keep: keep, skipped: cards.length - keep.length };
+}
 function cardName(s) {
-  var main = s.ticker || s.title || s.name || 'Untitled';
-  return { main: main, kind: (TYPES[s.type] || { label: s.type }).label };
+  return { main: s.ticker || s.name || 'Untitled', kind: s.status || TYPES[s.type].label };
 }
 function renderDeck() {
   var ol = $('deck'); ol.innerHTML = '';
@@ -1080,16 +860,13 @@ function renderDeck() {
 function input(field, value, onChange) {
   var el;
   if (field.t === 'textarea') { el = document.createElement('textarea'); el.rows = 3; }
-  else if (field.t === 'select') {
-    el = document.createElement('select');
-    field.options.forEach(function (o) { var op = document.createElement('option'); op.value = o; op.textContent = o; el.appendChild(op); });
-  } else {
+  else {
     el = document.createElement('input');
     el.type = field.t === 'number' ? 'text' : field.t;
     if (field.t === 'number') { el.inputMode = 'decimal'; el.autocomplete = 'off'; }
   }
   if (field.ph) el.placeholder = field.ph;
-  el.value = value === undefined || value === null ? (field.t === 'select' ? field.options[0] : '') : value;
+  el.value = value === undefined || value === null ? '' : value;
   el.addEventListener('input', function () {
     var v = el.value;
     if (field.t === 'number') { v = v.trim() === '' ? undefined : (ok(num(v)) ? num(v) : v); }
@@ -1107,25 +884,27 @@ function changed() {
 function renderEditor() {
   var box = $('editor'); box.innerHTML = '';
   var s = state.cards[state.active]; if (!s) return;
-  var def = TYPES[s.type]; if (!def) return;
-  var g = document.createElement('div'); g.className = 'grid2';
-  def.fields.forEach(function (f) {
-    if (f.t === 'rows') { g.appendChild(rowsEditor(s, f)); return; }
-    var lab = document.createElement('label'); lab.className = 'f' + (f.wide ? ' wide' : '');
-    var sp = document.createElement('span'); sp.textContent = f.l; lab.appendChild(sp);
-    var el = input(f, getPath(s, f.k), function (v) { setPath(s, f.k, v); changed(); });
-    if (f.k === 'headline') { el.id = 'headline-input'; }
-    lab.appendChild(el); g.appendChild(lab);
+  TYPES[s.type].groups.forEach(function (gr) {
+    var sec = document.createElement('section'); sec.className = 'group';
+    var h = document.createElement('h3'); h.textContent = gr.l; sec.appendChild(h);
+    var g = document.createElement('div'); g.className = 'grid2';
+    gr.fields.forEach(function (f) {
+      if (f.t === 'rows') { g.appendChild(rowsEditor(s, f, gr.note)); return; }
+      var lab = document.createElement('label'); lab.className = 'f' + (f.wide ? ' wide' : '');
+      var sp = document.createElement('span'); sp.textContent = f.l; lab.appendChild(sp);
+      var el = input(f, getPath(s, f.k), function (v) { setPath(s, f.k, v); changed(); });
+      if (f.k === 'headline') el.id = 'headline-input';
+      lab.appendChild(el); g.appendChild(lab);
+    });
+    sec.appendChild(g); box.appendChild(sec);
   });
-  box.appendChild(g);
 }
-function rowsEditor(s, f) {
+function rowsEditor(s, f, note) {
   var wrapEl = document.createElement('div'); wrapEl.className = 'rows';
-  var title = document.createElement('span'); title.textContent = f.l; wrapEl.appendChild(title);
   if (!Array.isArray(s[f.k])) s[f.k] = [];
   var table = document.createElement('table');
-  var thead = '<thead><tr>' + f.cols.map(function (c) { return '<th scope="col">' + esc(c.l) + '</th>'; }).join('') + '<th><span hidden>Remove</span></th></tr></thead>';
-  table.innerHTML = thead + '<tbody></tbody>';
+  table.innerHTML = '<thead><tr>' + f.cols.map(function (c) { return '<th scope="col">' + esc(c.l) + '</th>'; }).join('') +
+    '<th><span hidden>Remove</span></th></tr></thead><tbody></tbody>';
   var tb = table.querySelector('tbody');
   s[f.k].forEach(function (row, ri) {
     var tr = document.createElement('tr');
@@ -1137,29 +916,29 @@ function rowsEditor(s, f) {
     });
     var td = document.createElement('td');
     var x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×';
-    x.setAttribute('aria-label', 'Remove row ' + (ri + 1));
+    x.setAttribute('aria-label', 'Remove ' + f.l.toLowerCase() + ' ' + (ri + 1));
     x.addEventListener('click', function () { s[f.k].splice(ri, 1); changed(); renderEditor(); });
     td.appendChild(x); tr.appendChild(td); tb.appendChild(tr);
   });
-  wrapEl.appendChild(table);
-  var add = document.createElement('button'); add.type = 'button'; add.className = 'btn quiet'; add.style.justifySelf = 'start';
-  add.textContent = 'Add row';
+  if (s[f.k].length) wrapEl.appendChild(table);
+  var add = document.createElement('button'); add.type = 'button'; add.className = 'btn quiet';
+  add.textContent = 'Add a row';
   add.addEventListener('click', function () { s[f.k].push({}); changed(); renderEditor(); });
   wrapEl.appendChild(add);
-  if (f.note) { var p = document.createElement('p'); p.className = 'hint'; p.textContent = f.note; wrapEl.appendChild(p); }
+  if (note) { var p = document.createElement('p'); p.className = 'hint'; p.textContent = note; wrapEl.appendChild(p); }
   return wrapEl;
 }
 function renderPreview() {
   var fig = $('preview'), pr = $('problems');
   var s = state.cards[state.active];
   if (!s) {
-    fig.innerHTML = '<div class="empty-stage">Add a card on the left, load an example, or paste JSON from your AI assistant.</div>';
+    fig.innerHTML = '<div class="empty-stage">Add a card, load an example, or paste JSON from your AI assistant.</div>';
     pr.hidden = true; return;
   }
   var c = build(s);
   if (c.problems) {
     pr.hidden = false;
-    pr.innerHTML = '<p>Fix these to draw the card</p><ul>' + c.problems.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
+    pr.innerHTML = '<p>Fill these in to draw the card</p><ul>' + c.problems.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>';
     fig.innerHTML = '';
   } else {
     pr.hidden = true;
@@ -1179,22 +958,17 @@ function addCards(cards, replace) {
   if (replace) state.cards = [];
   var start = state.cards.length;
   cards.forEach(function (c) { state.cards.push(normalize(c)); });
-  state.active = cards.length ? start : state.active;
+  state.active = cards.length ? start : Math.min(state.active, Math.max(0, state.cards.length - 1));
   save(); renderAll();
 }
 function blank(type) {
-  var s = { type: type };
-  if (type === 'closed') { s.status = 'Closed'; s.contracts = 1; s.shares = {}; s.calls = {}; }
-  if (type === 'payoff') { s.status = 'Opened'; s.lots = [ { contracts: 1 } ]; s.marks = []; }
-  if (type === 'levels') { s.levels = [ { kind: 'target' } ]; }
-  if (type === 'movers' || type === 'stats') { s.items = [ {} ]; }
-  return s;
+  if (type === 'closed') return { type: 'closed', status: 'Closed', contracts: 1, shares: {}, calls: {} };
+  return { type: 'payoff', status: 'Opened', lots: [ { contracts: 1 } ], marks: [] };
 }
 
 function setupControls() {
-  var nt = $('new-type');
-  Object.keys(TYPES).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = TYPES[k].label; nt.appendChild(o); });
-  $('btn-add').addEventListener('click', function () { addCards([ blank(nt.value) ]); });
+  $('add-closed').addEventListener('click', function () { addCards([ blank('closed') ]); });
+  $('add-payoff').addEventListener('click', function () { addCards([ blank('payoff') ]); });
 
   var ex = $('examples');
   var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Load an example…'; ex.appendChild(o0);
@@ -1202,7 +976,7 @@ function setupControls() {
   ex.addEventListener('change', function () {
     if (ex.value === '') return;
     var e = EXAMPLES[+ex.value]; addCards(clone(e.cards));
-    setStatus('Added ' + plural(e.cards.length, 'card') + ': ' + e.label + '.');
+    setStatus('Added ' + plural(e.cards.length, 'card') + '.');
     ex.value = '';
   });
 
@@ -1245,21 +1019,23 @@ function setupControls() {
   var di = $('dlg-import');
   $('btn-import').addEventListener('click', function () { $('import-error').textContent = ''; di.showModal(); $('import-text').focus(); });
   $('import-go').addEventListener('click', function () {
-    try {
-      var cards = parseCards($('import-text').value);
-      var bad = [];
-      cards.forEach(function (c, i) { var p = validate(c); if (p.length) bad.push('Card ' + (i + 1) + ': ' + p[0]); });
-      addCards(cards, $('import-replace').checked);
-      di.close(); $('import-text').value = '';
-      setStatus('Loaded ' + plural(cards.length, 'card') + '.' + (bad.length ? ' ' + bad.length + (bad.length === 1 ? ' needs' : ' need') + ' fixing before ' + (bad.length === 1 ? 'it draws.' : 'they draw.') : ''));
-    } catch (e) {
-      $('import-error').textContent = 'That is not valid JSON. ' + e.message;
-    }
+    var parsed;
+    try { parsed = parseCards($('import-text').value); }
+    catch (e) { $('import-error').textContent = 'That is not valid JSON. ' + e.message; return; }
+    var sp = supported(parsed);
+    if (!sp.keep.length) { $('import-error').textContent = 'No closed or open-position cards found in that JSON.'; return; }
+    var bad = sp.keep.filter(function (c) { return validate(c).length; }).length;
+    addCards(sp.keep, $('import-replace').checked);
+    di.close(); $('import-text').value = '';
+    var msg = 'Loaded ' + plural(sp.keep.length, 'card') + '.';
+    if (bad) msg += ' ' + bad + (bad === 1 ? ' needs' : ' need') + ' more numbers before ' + (bad === 1 ? 'it draws.' : 'they draw.');
+    if (sp.skipped) msg += ' Skipped ' + plural(sp.skipped, 'card') + ' of a type this page does not make.';
+    setStatus(msg);
   });
   var da = $('dlg-ai');
   $('ai-text').value = AI_INSTRUCTIONS;
   $('btn-ai').addEventListener('click', function () { da.showModal(); $('ai-text').scrollTop = 0; $('ai-copy').focus(); });
-  $('ai-copy').addEventListener('click', function () { copyText(AI_INSTRUCTIONS, 'Instructions copied. Paste them into your assistant, then your post.'); da.close(); });
+  $('ai-copy').addEventListener('click', function () { copyText(AI_INSTRUCTIONS, 'Instructions copied. Paste them into your assistant, then the post.'); da.close(); });
   document.querySelectorAll('dialog [data-close]').forEach(function (b) { b.addEventListener('click', function () { b.closest('dialog').close(); }); });
 }
 function copyText(text, msg) {
@@ -1277,37 +1053,26 @@ function fallbackCopy(text, msg) {
 var AI_INSTRUCTIONS = [
   'You turn a trading post into chart cards for a tool called Same Thesis.',
   '',
-  'Reply with one JSON array and nothing else. Each item in the array is one card.',
+  'Reply with one JSON array and nothing else. Each item is one card. If the post is not about a call option trade, reply with [].',
   '',
   'Rules',
-  '- Use only numbers that appear in the post. Never estimate or invent a price, premium, date or percentage.',
-  '- If a card needs a number the post does not give, leave that card out.',
+  '- Use only numbers that appear in the post, or in earlier posts about the same trade if I include them. Never estimate or invent a price, premium, date or percentage.',
+  '- If a card needs a number you do not have, leave that card out.',
   '- Write prices and premiums as plain numbers: 19.5, not "$19.50".',
-  '- Write daily moves as percent numbers: -2.8 means down 2.8%.',
   '- Write dates as YYYY-MM-DD.',
   '- Leave out "headline" unless the author asks for one. The tool writes it from the numbers.',
   '',
   'Card types',
   '',
-  'closed: a closed call trade next to the shares over the same period. Use it for CLOSED posts.',
+  'closed: for CLOSED posts. The closed call trade next to the shares over the same period.',
   '{"type":"closed","status":"Closed","ticker":"VST","name":"Vistra","contract":"Sep 17 2027 $160 calls","contracts":1,"shares":{"entry":137,"exit":160},"calls":{"entry":20.12,"exit":32},"days":12}',
-  '"shares" holds the stock price at entry and at exit. "calls" holds the premium paid and received per share.',
+  '"shares" holds the stock price at entry and at exit. "calls" holds the premium paid and received per share. "days" is how long it was held.',
   '',
-  'payoff: what an open call position is worth at expiry, next to the same dollars in shares. Use it for OPENED and ADDED posts. Add one lot per purchase, oldest first.',
+  'payoff: for OPENED and ADDED posts. What the call position is worth at expiry, next to the same money in shares. Add one lot per purchase, oldest first.',
   '{"type":"payoff","status":"Added","ticker":"IREN","name":"IREN Limited","date":"2026-11-12","price":19.5,"strike":40,"expiry":"2028-09-15","lots":[{"stock":35,"premium":14.55,"contracts":2},{"stock":27.5,"premium":11.13,"contracts":2},{"stock":19.5,"premium":6.5,"contracts":2}],"marks":[{"label":"Goldman","price":30},{"label":"JPMorgan","price":55}]}',
-  '"stock" is the share price when that lot was bought. "price" is the share price today. A lot can carry its own "strike" when strikes differ. "marks" are optional prices to show, such as analyst targets or a base case.',
+  '"price" is the share price today. "stock" is the share price when that lot was bought. Give a lot its own "strike" when strikes differ. "marks" are optional prices to show, such as analyst targets or a base case.',
   '',
-  'levels: where the price sits against targets, strikes, entries and buy zones.',
-  '{"type":"levels","status":"Added","ticker":"AVGO","name":"Broadcom","price":356,"levels":[{"label":"Average target","price":531,"kind":"target"},{"label":"$400 strike","price":400,"kind":"strike"},{"label":"Buy zone","from":330,"to":340,"kind":"zone"}]}',
-  '"kind" is one of: target, strike, entry, zone, stop, ref.',
-  '',
-  'movers: the day\'s moves as bars. Use it for daily market posts.',
-  '{"type":"movers","status":"Daily market analysis","title":"Today\'s numbers","date":"2026-11-25","items":[{"label":"S&P 500","change":-2.8,"group":"Indexes"},{"label":"Nvidia","change":-8.5,"detail":"$142","group":"Stocks"}]}',
-  '',
-  'stats: key figures, with the expected value when the post gives one.',
-  '{"type":"stats","status":"Daily market analysis","title":"What hit the market","date":"2026-11-25","items":[{"label":"Core PCE, year over year","value":3.3,"unit":"%","expected":3.2},{"label":"Oil","value":83,"prefix":"$","note":"Per barrel"}]}',
-  '',
-  'Optional on any card: "status" (Opened, Added, Closed, Daily market analysis), "date", "headline", "theme" ("dark" or "light").',
+  'Optional on any card: "status" (Opened, Added, Closed), "date", "headline", "theme" ("dark" or "light").',
   '',
   'The post:',
   ''
@@ -1320,8 +1085,8 @@ window.SameThesis = {
   ready: ready,
   types: Object.keys(TYPES),
   instructions: AI_INSTRUCTIONS,
-  load: function (cards) { addCards((Array.isArray(cards) ? cards : [ cards ]).map(normalize), true); return state.cards.length; },
-  add: function (cards) { addCards((Array.isArray(cards) ? cards : [ cards ]).map(normalize), false); return state.cards.length; },
+  load: function (cards) { addCards(supported((Array.isArray(cards) ? cards : [ cards ]).map(normalize)).keep, true); return state.cards.length; },
+  add: function (cards) { addCards(supported((Array.isArray(cards) ? cards : [ cards ]).map(normalize)).keep, false); return state.cards.length; },
   cards: function () { return clone(state.cards); },
   validate: function (spec) { return validate(normalize(spec)); },
   svg: function (which) { var s = typeof which === 'number' ? state.cards[which] : which; var c = build(s); if (c.problems) throw new Error(c.problems.join(' ')); return c.svg; },
@@ -1334,13 +1099,13 @@ var weights = [ 400, 500, 600 ].map(function (w) { return document.fonts.load(w 
 Promise.all(weights).catch(function () {}).then(function () {
   setupControls();
   var fromUrl = fromAddress();
-  if (fromUrl) { state.cards = fromUrl; state.active = 0; }
+  if (fromUrl) { state.cards = supported(fromUrl).keep; state.active = 0; }
   else if (!restore()) { state.cards = clone(EXAMPLES[0].cards.slice(0, 1)); }
   if (fromUrl) { try { var keep = JSON.parse(localStorage.getItem(KEY) || '{}'); Object.assign(state.settings, keep.settings || {}); } catch (e) {} }
   renderAll();
   readyResolve(true);
 });
-window.addEventListener('hashchange', function () { var c = fromAddress(); if (c) { state.cards = c; state.active = 0; save(); renderAll(); } });
+window.addEventListener('hashchange', function () { var c = fromAddress(); if (c) { state.cards = supported(c).keep; state.active = 0; save(); renderAll(); } });
 })();
 </script>
 </body>
